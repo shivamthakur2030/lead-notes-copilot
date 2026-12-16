@@ -1,97 +1,278 @@
 # Lead Notes Copilot
 
-A backend application built with FastAPI and PostgreSQL to manage sales leads, track interactions, and analyze lead activity.
+**An AI-powered CRM backend that transforms raw sales interaction notes into structured sales intelligence and actionable follow-up drafts.**
 
-## Features
+Lead Notes Copilot is built with FastAPI, PostgreSQL and Google's Gemini API. It helps sales teams understand customer intent, identify objections, summarize conversations and recommend the next best action.
 
-- Lead CRUD operations
-- Create and retrieve lead notes
-- PostgreSQL database integration
-- SQLAlchemy ORM
-- Search, filtering, and pagination
-- Lead and notes analytics
-- Input validation using Pydantic
-- Automated API testing with Pytest
-- Docker containerization
+## Key Features
+
+### CRM Backend
+- Full CRUD operations for sales leads.
+- Create and retrieve sales interaction notes.
+- Search, filtering and pagination.
+- Lead and notes analytics.
+- PostgreSQL database integration using SQLAlchemy ORM.
+- Database migrations using Alembic.
+
+### AI-Powered Sales Intelligence
+- Analyze sales notes using Google Gemini.
+- Generate structured lead summaries.
+- Classify customer buying intent: Low, Medium or High.
+- Extract customer objections and sales barriers.
+- Recommend actionable next steps.
+- Generate personalized follow-up email drafts.
+- Validate LLM responses using Pydantic structured outputs.
+
+### Reliability and Observability
+- Versioned prompts (analysis_v1 and analysis_v2).
+- Structured output validation and repair attempts.
+- Provider error classification and retry handling.
+- API key authentication for AI endpoints.
+- Per-lead daily request limits and rate limiting.
+- LLM call logging, including token usage, latency and failures.
+- AI usage analytics grouped by endpoint, model and prompt version.
+
+### Testing and Evaluation
+- Automated API and AI-layer tests using Pytest.
+- Mocked LLM tests to avoid unnecessary API calls.
+- Hand-labeled evaluation dataset containing 18 synthetic sales scenarios.
+- Evaluation of buying intent, objection extraction and prompt-injection resistance.
+- Comparison of different prompt versions.
 
 ## Tech Stack
 
-- Python 3
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- Pydantic
-- Pytest
-- Docker & Docker Compose
-- Git & GitHub
+| Category | Technologies |
+|---|---|
+| Language | Python |
+| Backend | FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Validation | Pydantic |
+| AI / LLM | Google Gemini API |
+| Migrations | Alembic |
+| Testing | Pytest |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
+
+## Architecture
+
+The application follows a layered backend architecture:
+
+1. **API Layer:** FastAPI routes handle incoming requests and authentication.
+2. **Service Layer:** Business logic processes leads, notes and AI workflows.
+3. **LLM Layer:** Gemini API integration, prompts, structured outputs, validation and error handling.
+4. **Database Layer:** PostgreSQL stores leads, notes, AI analyses and LLM usage records.
+5. **Evaluation Layer:** Synthetic test cases measure AI output quality across prompt versions.
+
+### AI Analysis Workflow
+
+1. A sales representative adds interaction notes to a lead.
+2. The application retrieves and prepares the relevant notes.
+3. The notes are passed to the Gemini API with a versioned prompt.
+4. Gemini generates structured sales intelligence.
+5. Pydantic validates the response.
+6. The validated analysis is saved in PostgreSQL.
+7. The application can generate a follow-up email draft using the analysis.
+
+## API Endpoints
+
+### Lead Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/leads` | Create a lead |
+| GET | `/leads` | List leads |
+| GET | `/leads/{id}` | Retrieve a lead |
+| PATCH | `/leads/{id}` | Update a lead |
+| DELETE | `/leads/{id}` | Delete a lead |
+| POST | `/leads/{id}/notes` | Add a sales note |
+| GET | `/leads/{id}/notes` | Retrieve lead notes |
+
+### AI Features
+
+These endpoints require the `X-API-Key` header.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/leads/{id}/analyze` | Analyze sales notes |
+| GET | `/leads/{id}/analyses` | Retrieve previous AI analyses |
+| POST | `/leads/{id}/followup-draft` | Generate a follow-up email draft |
+
+### Analytics
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/analytics/overview` | Overall lead statistics |
+| GET | `/analytics/notes-per-lead` | Notes grouped by lead |
+| GET | `/analytics/ai-usage` | LLM usage and performance statistics |
+
+The AI usage endpoint requires API key authentication.
+
+## Example AI Analysis
+
+**Input — Sales interaction note:**
+
+> Rahul Sharma from Infosys is interested in our AI-powered CRM. He currently uses HubSpot but struggles with lead prioritization. He has concerns about data migration and integration with existing tools. He requested a product demo and pricing proposal.
+
+**Example structured output:**
+
+```json
+{
+  "summary": "Rahul from Infosys is interested in the product but has concerns about integration.",
+  "intent_level": "high",
+  "objections": [
+    "Data migration",
+    "Integration with existing tools"
+  ],
+  "next_action": "Schedule a product demo addressing integration concerns.",
+  "enough_information": true
+}
+```
+
+*Illustrative example of the application's structured analysis response.*
 
 ## Project Structure
 
 ```text
 fastapi-learning/
+│
+├── llm/
+│   ├── client.py
+│   ├── schemas.py
+│   ├── prompts.py
+│   ├── exceptions.py
+│   └── prompts/
+│
+├── services/
+│   └── analysis_service.py
+│
+├── routers/
+│   └── ai.py
+│
+├── evals/
+│   ├── database.py
+│   ├── seed_cases.py
+│   ├── run_evals.py
+│   └── cases.json
+│
 ├── tests/
-│   ├── conftest.py
-│   └── test_api.py
+│
+├── scripts/
+├── alembic/
+│
 ├── main.py
 ├── database.py
 ├── models.py
 ├── schemas.py
+├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
-├── requirements.txt
-├── .dockerignore
-├── .gitignore
 └── README.md
 ```
 
-## Installation
+## Installation and Setup
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd fastapi-learning
 ```
 
-Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python -m venv myenv
 ```
 
-Activate it (Windows PowerShell):
+Activate it on Windows PowerShell:
 
 ```powershell
 .\myenv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Environment Variables
+### 4. Configure environment variables
 
 Create a `.env` file in the project root:
 
 ```env
 DATABASE_URL=your_postgresql_connection_url
+
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_gemini_model_name
+
+AI_API_KEY=your_application_api_key
+
+EVAL_DATABASE_URL=your_evaluation_database_url
 ```
 
-Never commit your `.env` file or expose database credentials.
+`EVAL_DATABASE_URL` is required when running the separate evaluation workflow.
 
-## Run Locally
+Never commit `.env` files, API keys or database credentials.
+
+### 5. Run database migrations
+
+```bash
+alembic upgrade head
+```
+
+### 6. Start the application
 
 ```bash
 uvicorn main:app --reload
 ```
 
-API documentation:
+Access interactive API documentation:
 
 http://127.0.0.1:8000/docs
 
-## Run with Docker
+## Running Tests
+
+Run the automated test suite:
+
+```bash
+python -m pytest -v
+```
+
+The current test suite contains **36 passing tests**.
+
+LLM tests use mocks so that automated testing does not require live Gemini API calls.
+
+## Running AI Evaluations
+
+The project includes 18 synthetic sales scenarios covering:
+
+- High buying intent.
+- Low buying intent.
+- Medium buying intent and objections.
+- Hinglish and mixed-language notes.
+- Prompt injection attempts.
+- Insufficient information.
+- Contradictory sales notes.
+
+Run evaluations using:
+
+```bash
+python -m evals.run_evals
+```
+
+To run a smaller batch:
+
+```bash
+python -m evals.run_evals --start 0 --limit 3
+```
+
+Evaluation results are saved separately for each prompt version.
+
+Evaluation results are currently being completed. Provider availability failures (such as Gemini 503 and 504 responses) are tracked separately from model prediction errors.
+
+## Docker
 
 Build the application:
 
@@ -99,7 +280,7 @@ Build the application:
 docker compose build
 ```
 
-Start the containers:
+Start containers:
 
 ```bash
 docker compose up -d
@@ -111,36 +292,30 @@ View logs:
 docker compose logs -f api
 ```
 
-## Run Tests
+Ensure the required environment variables and database configuration are available to the containers.
 
-```bash
-python -m pytest -v
-```
+## Security Notes
 
-## API Endpoints
+- AI endpoints require an application API key.
+- API keys and database credentials are stored in environment variables.
+- Customer notes are treated as untrusted input in AI prompts.
+- LLM outputs are validated before being used by the application.
+- Follow-up emails are generated as drafts only; the application does not send emails automatically.
+- Evaluation data uses synthetic sales scenarios.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/leads` | Create lead |
-| GET | `/leads` | List leads |
-| GET | `/leads/{id}` | Retrieve lead |
-| PATCH | `/leads/{id}` | Update lead |
-| DELETE | `/leads/{id}` | Delete lead |
-| POST | `/leads/{id}/notes` | Create note |
-| GET | `/leads/{id}/notes` | Retrieve notes |
-| GET | `/analytics/overview` | Lead analytics |
-| GET | `/analytics/notes-per-lead` | Notes analytics |
+## Current Project Status
 
-## Future Improvements
-
-- LLM-powered lead analysis
-- AI-generated follow-up emails
-- Alembic database migrations
-- Authentication and authorization
-- Production deployment
+- CRM backend and database integration implemented.
+- Gemini API integration implemented.
+- Structured AI analysis and follow-up generation implemented.
+- Prompt versioning and evaluation framework implemented.
+- API authentication and quota controls implemented.
+- LLM usage logging and analytics implemented.
+- Automated test suite: 36 passing tests.
+- Prompt evaluation and deployment: in progress.
 
 ## Author
 
-Shivam
+**Shivam**
 
-Built as part of my journey toward becoming an AI Engineer.
+Built as part of my journey toward becoming an AI Engineer. 
