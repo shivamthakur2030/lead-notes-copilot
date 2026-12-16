@@ -1,4 +1,4 @@
-# Lead Notes Copilot
+# Lead Notes Copilot 
 
 **An AI-powered CRM backend that transforms raw sales interaction notes into structured sales intelligence and actionable follow-up drafts.**
 
@@ -31,6 +31,23 @@ Lead Notes Copilot is built with FastAPI, PostgreSQL and Google's Gemini API. It
 - Per-lead daily request limits and rate limiting.
 - LLM call logging, including token usage, latency and failures.
 - AI usage analytics grouped by endpoint, model and prompt version.
+
+## Reliability & Error Handling
+
+The LLM integration includes several reliability mechanisms to handle provider failures and invalid model responses.
+
+| Mechanism | Implementation |
+|---|---|
+| Request timeout | 30-second provider timeout |
+| Automatic retries | Exponential backoff with jitter |
+| Transient errors | Retry configured for HTTP 408, 429 and selected 5xx errors |
+| Authentication errors | Classified separately as configuration errors |
+| Structured output validation | Gemini JSON output validated using Pydantic |
+| Output repair | One additional LLM attempt when generated output fails validation |
+| Failure logging | Failed calls recorded in the `llm_calls` table |
+| Usage tracking | Token usage, latency, model and prompt version recorded |
+
+**Note:** Provider-level retries and application-level output repair are separate mechanisms. The recorded application attempt count does not necessarily represent every underlying HTTP request.
 
 ### Testing and Evaluation
 - Automated API and AI-layer tests using Pytest.
