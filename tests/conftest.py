@@ -7,7 +7,8 @@ import os
 from dotenv import load_dotenv
 
 
-from main import app, get_db
+from main import app
+from database import get_db
 from models import Base
 
 load_dotenv()
@@ -38,7 +39,10 @@ def client():
 
     app.dependency_overrides[get_db] = override_get_db
 
-    with TestClient(app) as test_client:
+    with TestClient(
+        app,
+        headers={"X-API-Key": os.getenv("AI_API_KEY")}
+    ) as test_client:
         yield test_client
 
     app.dependency_overrides.clear()

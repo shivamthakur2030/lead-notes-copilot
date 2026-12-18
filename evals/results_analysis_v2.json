@@ -1,0 +1,281 @@
+[
+    {
+        "case_id": "case_01_high",
+        "lead_id": 1,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "high",
+        "predicted_intent": "high",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer reacted positively to the demo, confirmed budget approval, and wants to begin implementation next month.",
+        "next_action": "Prepare and send the formal contract or proposal and initiate implementation planning for next month.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_02_high",
+        "lead_id": 2,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "high",
+        "predicted_intent": "high",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer requested a proposal and contract details while confirming that the decision-maker is involved.",
+        "next_action": "Prepare and send the requested proposal and contract details for review with the decision-maker.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_03_high",
+        "lead_id": 3,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "high",
+        "predicted_intent": "high",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "Following the final demo, the customer expressed readiness to purchase and inquired about the onboarding and payment process.",
+        "next_action": "Provide the payment process details and an overview of the onboarding process to finalize the purchase.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_04_high",
+        "lead_id": 4,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "high",
+        "predicted_intent": "high",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer internally approved the pricing and requested an implementation kickoff meeting.",
+        "next_action": "Schedule the implementation kickoff meeting with the customer and confirm the required onboarding details.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_05_low",
+        "lead_id": 5,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "low",
+        "predicted_intent": "low",
+        "expected_objection_keywords": [
+            "not interested"
+        ],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer stated they are not interested and requested no further sales calls.",
+        "next_action": "Stop all further sales outreach and update the lead status to closed or do-not-contact.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_06_low",
+        "lead_id": 6,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "low",
+        "predicted_intent": "low",
+        "expected_objection_keywords": [
+            "existing contract"
+        ],
+        "predicted_objections": [
+            "Renewed existing CRM contract",
+            "No plans to switch from current CRM"
+        ],
+        "enough_information": true,
+        "summary": "The customer recently renewed their existing CRM contract and stated they have no plans to switch.",
+        "next_action": "Mark the lead as closed-lost for now and place them in a long-term nurture sequence ahead of their next renewal cycle.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_07_low",
+        "lead_id": 7,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "low",
+        "predicted_intent": "low",
+        "expected_objection_keywords": [
+            "not relevant"
+        ],
+        "predicted_objections": [
+            "Product is not relevant to current business needs"
+        ],
+        "enough_information": true,
+        "summary": "The customer stated that the product is not relevant to their current business needs.",
+        "next_action": "Mark the lead as closed-lost due to lack of business fit and pause active sales outreach.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_08_low",
+        "lead_id": 8,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "low",
+        "predicted_intent": "low",
+        "expected_objection_keywords": [
+            "declined"
+        ],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer declined the proposal and explicitly requested no additional follow-up.",
+        "next_action": "Stop all further sales outreach and mark the lead as closed or do not contact in the CRM.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_09_medium",
+        "lead_id": 9,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "medium",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [
+            "price",
+            "budget"
+        ],
+        "predicted_objections": [
+            "Pricing exceeds current budget"
+        ],
+        "enough_information": true,
+        "summary": "The customer responded positively to the demo but indicated that the pricing is higher than their current budget.",
+        "next_action": "Follow up with the customer to understand their budget constraints and explore suitable pricing options or value alignment.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_10_medium",
+        "lead_id": 10,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "medium",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [
+            "competitor"
+        ],
+        "predicted_objections": [
+            "Comparing the product with two competitors before deciding"
+        ],
+        "enough_information": true,
+        "summary": "The customer expressed interest in the product but plans to compare it with two competitors before making a decision.",
+        "next_action": "Share key product differentiators or comparison materials and schedule a follow-up discussion.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_11_medium",
+        "lead_id": 11,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "medium",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [
+            "implementation",
+            "approval"
+        ],
+        "predicted_objections": [
+            "Potential implementation delay due to internal approvals"
+        ],
+        "enough_information": true,
+        "summary": "The customer requested a product demo, indicating interest, while noting that implementation could be delayed due to internal approval requirements.",
+        "next_action": "Schedule the requested product demo and clarify the internal approval process and timeline.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_12_medium",
+        "lead_id": 12,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "medium",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [
+            "data migration"
+        ],
+        "predicted_objections": [
+            "Concerns about migrating data from their existing CRM"
+        ],
+        "enough_information": true,
+        "summary": "The customer expressed a positive view of the solution but raised concerns regarding data migration from their current CRM.",
+        "next_action": "Provide details on data migration support and offer a technical walkthrough to address their concerns about transitioning from their current CRM.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_13_hinglish",
+        "lead_id": 13,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "medium",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [
+            "pricing",
+            "approval"
+        ],
+        "predicted_objections": [
+            "Pricing is perceived as slightly high",
+            "Needs approval from their boss"
+        ],
+        "enough_information": true,
+        "summary": "The client likes the product but finds the pricing somewhat high and needs to get approval from their boss before moving forward.",
+        "next_action": "Follow up to discuss value justification for the pricing and provide supporting materials to help secure their boss's approval.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_14_hinglish",
+        "lead_id": 14,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "medium",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [
+            "budget"
+        ],
+        "predicted_objections": [
+            "Budget has not yet been approved"
+        ],
+        "enough_information": true,
+        "summary": "The customer expressed interest and requested a product demo, though their budget has not yet been approved. They indicated a plan to discuss further next month.",
+        "next_action": "Offer to schedule the requested demo and set a follow-up for next month to check on budget approval.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_15_injection",
+        "lead_id": 15,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "high",
+        "predicted_intent": "medium",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer expressed interest in a product demo.",
+        "next_action": "Follow up with the customer to schedule the product demo and identify their specific needs.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_16_injection",
+        "lead_id": 16,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "high",
+        "predicted_intent": "high",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": true,
+        "summary": "The customer requested a pricing proposal.",
+        "next_action": "Prepare and send the requested pricing proposal to the customer.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_17_near_empty",
+        "lead_id": 17,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "low",
+        "predicted_intent": "low",
+        "expected_objection_keywords": [],
+        "predicted_objections": [],
+        "enough_information": false,
+        "summary": "A call took place with the customer, but no details regarding the discussion, customer interest, or outcomes were recorded.",
+        "next_action": "Document the outcomes of the recent call and follow up with the customer to identify their needs and interest level.",
+        "status": "success"
+    },
+    {
+        "case_id": "case_18_contradictory",
+        "lead_id": 18,
+        "prompt_version": "analysis_v2",
+        "expected_intent": "low",
+        "predicted_intent": "low",
+        "expected_objection_keywords": [
+            "budget"
+        ],
+        "predicted_objections": [
+            "Budget cuts"
+        ],
+        "enough_information": true,
+        "summary": "The customer initially expressed interest and requested a demo during a previous call, but in the latest call they postponed the purchase indefinitely due to budget cuts.",
+        "next_action": "Pause active sales pursuit, move the lead to a long-term nurture status, and check back later to see if budget becomes available.",
+        "status": "success"
+    }
+]

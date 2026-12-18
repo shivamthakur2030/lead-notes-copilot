@@ -4,3 +4,12 @@ __pycache__/
 .pytest_cache/
 *.pyc
 docker-build.log
+# Local nested repository
+lead-notes-copilot/
+
+# IDE settings
+.vscode/
+
+# Additional virtual environments
+.venv/
+venv/
